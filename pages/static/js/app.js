@@ -3,10 +3,25 @@ const toast = document.querySelector("#toast");
 const internalSidebar = document.querySelector(".unified-sidebar");
 
 if (internalSidebar) {
+  const currentPage = window.location.pathname.split("/").pop() || "tela-inicial.html";
+  const relatedPages = {
+    "resultado-avaliacao.html": "autoavaliacao.html",
+    "nova-redacao.html": "tela-inicial.html",
+  };
+  const activePage = relatedPages[currentPage] ?? currentPage;
+
+  internalSidebar.querySelectorAll("nav a").forEach((link) => {
+    const linkPage = new URL(link.href, window.location.href).pathname.split("/").pop();
+    const isActive = linkPage === activePage;
+    link.classList.toggle("active", isActive);
+    if (isActive) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+
   if (!document.querySelector('link[href="/Projeto-TCC/pages/static/css/shell.css"]')) {
     const shellStyles = document.createElement("link");
     shellStyles.rel = "stylesheet";
-    shellStyles.href = "/static/css/shell.css";
+    shellStyles.href = "/Projeto-TCC/pages/static/css/shell.css";
     document.head.append(shellStyles);
   }
 
@@ -58,13 +73,14 @@ if (internalSidebar) {
 }
 
 const legacyAccountRoutes = {
-  "/notificacoes.html": "notificacoes",
-  "/configuracoes.html": "configuracoes",
-  "/privacidade.html": "privacidade",
+  "notificacoes.html": "notificacoes",
+  "configuracoes.html": "configuracoes",
+  "privacidade.html": "privacidade",
 };
 
-if (legacyAccountRoutes[window.location.pathname]) {
-  window.location.replace(`/perfil.html#${legacyAccountRoutes[window.location.pathname]}`);
+const legacyTab = legacyAccountRoutes[window.location.pathname.split("/").pop()];
+if (legacyTab) {
+  window.location.replace(`/Projeto-TCC/pages/perfil.html#${legacyTab}`);
 }
 
 function notify(message) {
