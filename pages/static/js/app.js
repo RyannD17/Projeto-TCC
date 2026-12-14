@@ -6,6 +6,7 @@ if (internalSidebar) {
   const currentPage = window.location.pathname.split("/").pop() || "tela-inicial.html";
   const relatedPages = {
     "resultado-avaliacao.html": "autoavaliacao.html",
+    "resultado.html": "autoavaliacao.html",
     "nova-redacao.html": "tela-inicial.html",
   };
   const activePage = relatedPages[currentPage] ?? currentPage;

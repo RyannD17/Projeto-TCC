@@ -332,10 +332,17 @@ button {
   color: #6b7280;
   font-size: 20px;
 }
-.result-back {
-  position: absolute;
-  right: 0;
-  bottom: 55px;
+.result-page .result-back {
+  position: static;
+  display: flex;
+  margin: 28px 0 0 auto;
+  gap: 8px;
+  font-size: 18px;
+}
+.result-page .result-back .material-symbols-rounded {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
 }
 @media (max-width: 800px) {
   .result-grid {
